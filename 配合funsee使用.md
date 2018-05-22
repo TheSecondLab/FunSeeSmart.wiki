@@ -30,7 +30,7 @@ module.exports = {
 };
 ```
 ## Common Server Port Router & Controller
-#/server/router/smart.js
+# /server/router/smart.js
 ``` 
 import smartServerRouter from '../../config/smartServerRouter';
 
@@ -40,7 +40,7 @@ const smartRouter = router => (smartRouterGenerator(router));
 
 module.exports = smartRouter;
 ```
-#/server/controller/smartController.js
+# /server/controller/smartController.js
 ``` 
 /**
  * ------------------------------------------------------------------
