@@ -1,15 +1,24 @@
 # smart支持的所有字段类型都在FIELD_TYPE中定义
 ## import { FIELD_TYPE } from 'funsee-smart';
+## FIELD_TYPE字段类型介绍
 ```
-1、smartReducer 需要手动在项目的/shared/common/reducer中手动bindReducer。
-2、smartSaga 需要手动在/shared/common/saga中手动fork。
-3、smart服务端路由配置。在/config/下添加smartServerRouter.js并在server端增加通用的smart路由读取处理逻辑。
-smartServerRouter 约定规则
- * {
- *    moduleName: {
- *      serviceName: service anme,
- *      operationMode:  service path
- *    }
- * }
+1、FIELD_TYPE.SELECT  Ant 选择框字段类型
+2、FIELD_TYPE.INPUT  Ant 文本框字段类型
+3、FIELD_TYPE.TRANSFER  Ant 穿梭框组件字段类型
+4、FIELD_TYPE.DATEPICKER  Ant 日期选择器字段类型
+5、FIELD_TYPE.DATERANGE  Ant 多日期选择器字段类型
+6、FIELD_TYPE.TEXTAREA  Ant 文本域字段类型
+7、FIELD_TYPE.RADIO  Ant 单选框字段类型
+8、FIELD_TYPE.GROUP smart自定义区域字段类型 内部通过children:[...]属性配置具体的Ant字段类型
+```
+## shema特殊功能字段介绍
+```
+1、columnCount 指定每行显示的列字段数（暂时只支持：1、2、3、4）
+例如：columnCount = 4 
 
+2、rowCount 指定默认展开的行数 如果实际行数大于rowCount 则会自动生成"展开/收缩"按钮控制字段的 局部显示和全部显示
+例如：rowCount = 1
+
+3、span 字段配置属性 每个字段默认占一列 可通过span配置指定字段所占的列数(1/2/3/4)。
+例如：span = 2
 ```
