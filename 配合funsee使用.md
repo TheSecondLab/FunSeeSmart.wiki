@@ -4,58 +4,64 @@
 ```
 1、smartReducer 需要手动在项目的/shared/common/reducer中手动bindReducer。
 2、smartSaga 需要手动在/shared/common/saga中手动fork。
-3、smart服务端路由配置。在/config/下添加smartServerRouter.js并在server端增加通用的smart路由读取处理逻辑。
-smartServerRouter 约定规则
- * {
- *    moduleName: {
- *      serviceName: service anme,
- *      operationMode:  service path
- *    }
- * }
+3、smart服务端路由配置。在/config/下添加funseeSmartConfig.js。
+约定规则
+module.exports = {
+  responseFormatter: (response) => { //return formated response}, //if needed
+  serverRouter: {
+    moduleName: {
+      serviceName: '',
+      path: {
+        select: '',
+        update: '',
+        insert: '',
+        delete: ''
+      }
+    }
+  }
+};
 
 ```
-## SmartServerRouter Config Example:
+## funseeSmartConfig.js Example:
 ``` 
 module.exports = {
-  // 赔案查询
-  subClaimSearch: {
-    serviceName: 'zaNina',
-    path: {
-      select: '/za-nina/tac/tacClaimWeb/queryClaimPage',
-      update: '',
-      insert: '',
-      delete: ''
+  responseFormatter: (response) => {
+    const { totalCount, pageSize, pageNum } = response;
+    response.extraInfo = {
+      totalCount,
+      pageNum,
+      pageSize
+    };
+    delete response.totalCount;
+    delete response.pageNum;
+    delete response.pageSize;
+
+    return response;
+  },
+  serverRouter: {
+    orgnizationUser: {
+      serviceName: 'default',
+      path: {
+        select: '/organizationUser/findPage',
+        update: '/organizationUser/updateByPrimaryKey',
+        insert: '/organizationUser/create'
+      }
     }
   }
 };
 ```
-## Common Server Port Router & Controller
-# /server/router/smart.js
+## Add funseeSmartMidWare to funsee project
+# funsee.dev[/test/pre/prd].js
 ``` 
-import smartServerRouter from '../../config/smartServerRouter';
-
-const smartRouterGenerator = router => Object.keys(smartServerRouter).map(moduleName => router.post(`/${moduleName}/:mode`, 'smartController.postSmart'));
-
-const smartRouter = router => (smartRouterGenerator(router));
-
-module.exports = smartRouter;
-```
-# /server/controller/smartController.js
-``` 
-/**
- * ------------------------------------------------------------------
- * 模块描述说明   funsee-smart Contollers
- * ------------------------------------------------------------------
- */
-import smartServerRouter from '../../config/smartServerRouter';
-import { postZa } from './commonController';
-
-export const postSmart = async (ctx, next) => {
-  const { params: { mode } } = ctx;
-  const { request: { path } } = ctx;
-  const moduleName = path.split('/')[3];
-  const routerConfig = smartServerRouter[moduleName];
-  await postZa(routerConfig.path[mode], routerConfig.serviceName)(ctx, next);
+import { funseeSmartMidWare } from 'funsee-smart';
+import funseeSmartConfig from './funseeSmartConfig';
+module.exports = {
+    // middleWares
+    customMiddleware: [{
+      name: funseeSmartMidWare,
+      param: funseeSmartConfig,
+      sort: '5000',
+      desc: 'funsee-smart middleware'
+    }]
 };
-
 ```
