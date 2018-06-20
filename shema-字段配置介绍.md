@@ -21,4 +21,37 @@
 
 3、span 字段配置属性 每个字段默认占一列 可通过span配置指定字段所占的列数(1/2/3/4)。
 例如：span = 2
+
+4、select字段类型 动态加载option的url配置
+例如：{
+    key: 'lossCause',
+    label: '出险原因',
+    placeholder: '请选择出险原因',
+    type: FIELD_TYPE.SELECT,
+    url: '/api/smart/subClaimSearch/select'
+  }
+同时,需要增加对应的schemaHandler请求处理逻辑
+例如：
+import { smart, CRUD, FIELD_TYPE } from 'funsee-smart';
+import { loadData } from '../../../common/service';
+import * as schema from './schema';
+export default smart({
+  moduleName: 'subClaimSearch',
+  schema,
+  schemaHandler: (schema, props) => {
+    const { querySchema: { fields } } = schema;
+    if (Array.isArray(fields)) {
+      fields.forEach((item, index, _self) => {
+        if (item.type === FIELD_TYPE.SELECT && item.url && !item.done) {
+          loadData(item.url, {
+            pageNum: 1, pageSize: 10, param: {}, extraInfo: {}
+          }).then((data) => {
+            _self[index].options = data.map(item => ({ key: item.accidentDate, value: item.campaignDefName }));
+          });
+          item.done = true;
+        }
+      });
+    }
+  }
+})(CRUD);
 ```
