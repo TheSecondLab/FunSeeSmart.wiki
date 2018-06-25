@@ -16,7 +16,7 @@ querySchema: {
   }, {
     text: '测试',
     type: 'primary, --> antd组件button类型都可支持
-    click: 'functionName' --> 该方法通过smart({functionName: () => {}}) 注入
+    click: 'functionName' --> 该方法通过smart({functionName: (props) => {}}) 注入
   }]
 }
 
@@ -32,7 +32,7 @@ tableSchema: {
   }, {
     text: 'toolBarTest',
     type: 'primary',
-    click: 'functionName' --> 该方法通过smart({functionName: () => {}}) 注入
+    click: 'functionName' --> 该方法通过smart({functionName: (props) => {}}) 注入
   }],
 }
 
@@ -55,7 +55,21 @@ tableSchema: {
     click: 'smartDelete' 
   }, {
     text: 'operationTest',
-   click: 'functionName' --> 该方法通过smart({functionName: () => {}}) 注入
+   click: 'functionName' --> 该方法通过smart({functionName: (props, record, primaryKey) => {}}) 注入
   }],
+}
+```
+
+## 所有自定义方法的第一个参数 props 常用属性介绍
+```
+{
+  dispatch, --> 通过connect注入,用于发送 Redux Action
+  history, --> 路由信息,常用history.push完成页面跳转
+  match, --> 路由匹配信息,常用到match.params中的路由参数
+  moduleData, --> 当前模块的table数据
+  mode, --> 当前模块的编辑状态
+  editData, --> 当前处于编辑状态的数据
+  queryObj, --> 当前模块的查询条件 
+  smart***, --> 默认注入的smart系列方法
 }
 ```
