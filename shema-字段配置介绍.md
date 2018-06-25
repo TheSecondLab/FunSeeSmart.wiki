@@ -11,6 +11,30 @@
 7、FIELD_TYPE.RADIO  Ant 单选框字段类型
 8、FIELD_TYPE.GROUP smart自定义区域字段类型 内部通过children:[...]属性配置具体的Ant字段类型
 ```
+## schema字段常用属性介绍
+```
+{
+ key: 字段名称
+ label: 字段标签名
+ placeholder: 默认提示
+ initialValue: 默认值
+ type: 字段类型
+ visibility: 字段是否可见(boolean)
+ span: 指定字段所占的列数(number 1/2/3/4)
+ 
+ showTime: DatePicker字段展示时间选项
+ format: DatePicker类型字段指定日期格式
+
+ options: Select类型字段option选项
+ url: Select类型字段动态加载option的node端api
+ 
+ title: Group字段类型的title名称
+
+ text: Button按钮的名称
+ click: Button按钮点击事件名称(通过smart高阶函数注入具体的事件处理方法)
+}
+```
+
 ## shema特殊功能字段介绍
 ```
 1、columnCount 指定每行显示的列字段数（暂时只支持：1、2、3、4）
