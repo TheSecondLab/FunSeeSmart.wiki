@@ -29,6 +29,10 @@
 
  options: Select类型字段option选项
  url: Select类型字段动态加载option的node端api
+ formatter: Select字段类型(必选配置) (data) => formatted data. 配合url的Select类型字段必须要配置formatter方法,由于格式化 
+            接口返回的数据后作为select的options选项。
+ method: Select字段类型 post/get(可选配置,默认为post)用于指定url的请求类型
+ param: Select字段类型 (可选配置, 默认为{})用于指定url的请求参数
  
  title: Group字段类型的title名称
 
@@ -54,30 +58,10 @@
     label: '出险原因',
     placeholder: '请选择出险原因',
     type: FIELD_TYPE.SELECT,
-    url: '/api/smart/subClaimSearch/select'
+    url: '/api/smart/subClaimSearch/select',
+    formatter: (responseData) => { return formatted data .}  --> 针对不同接口的格式差异,必须提供formatter由于格式化接口 
+    返回的数据,smart会自动将格式化之后的数据作为select的options选项。
+    method: 'post/get' (可选字段),
+    param: {requestParam} (可选字段)
   }
-同时,需要增加对应的schemaHandler请求处理逻辑
-例如：
-import { smart, CRUD, FIELD_TYPE } from 'funsee-smart';
-import { loadData } from '../../../common/service';
-import * as schema from './schema';
-export default smart({
-  moduleName: 'subClaimSearch',
-  schema,
-  schemaHandler: (schema, props) => {
-    const { querySchema: { fields } } = schema;
-    if (Array.isArray(fields)) {
-      fields.forEach((item, index, _self) => {
-        if (item.type === FIELD_TYPE.SELECT && item.url && !item.done) {
-          loadData(item.url, {
-            pageNum: 1, pageSize: 10, param: {}, extraInfo: {}
-          }).then((data) => {
-            _self[index].options = data.map(item => ({ key: item.accidentDate, value: item.campaignDefName }));
-          });
-          item.done = true;
-        }
-      });
-    }
-  }
-})(CRUD);
 ```
