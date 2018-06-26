@@ -20,6 +20,7 @@
  initialValue: 默认值
  type: 字段类型
  visibility: 字段是否可见(boolean)
+ disabled: 字段是否可编辑(boolean)
  columnCount: 指定每一行显示的字段数
  span: 指定字段所占的列数(number 1/2/3/4)
  
