@@ -35,7 +35,7 @@
  param: Select字段类型 (可选配置, 默认为{})用于指定url的请求参数
  
  title: Group字段类型的title名称
- fileds: Group字段类型的子字段(Array)
+ fields: Group字段类型的子字段(Array)
 
  text: Button按钮的名称
  click: Button按钮点击事件名称(通过smart高阶函数注入具体的事件处理方法)
