@@ -39,6 +39,8 @@
 
  text: Button按钮的名称
  click: Button按钮点击事件名称(通过smart高阶函数注入具体的事件处理方法)
+
+ optionButtonFilter: 操作按钮过滤器<function> (record, optionsButtons) => targetButtonIndex<Array> 接收当前行数据和所 有的talbeShema optionButtons, 返回要显示的目标optionButton数组下标序列。
 }
 ```
 
