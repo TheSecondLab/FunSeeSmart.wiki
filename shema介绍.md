@@ -1,4 +1,4 @@
-# shema 作为funsee-smart快速创建页面的依据，可以理解为生成页面的配置文件。
+## shema作为funsee-smart快速创建页面的依据，可以理解为生成页面的配置文件。
 例子:
 ```
 module.exports = {
@@ -21,7 +21,7 @@ module.exports = {
 }
 ```
 
-## smart支持的所有字段类型都在FIELD_TYPE中定义
+# shema支持的所有字段类型都在FIELD_TYPE中定义
 ## 1、使用方式: 
 ```
 npm install funsee-smart
@@ -67,7 +67,7 @@ import { FIELD_TYPE } from 'funsee-smart';
  text: Button按钮的名称
  click: Button按钮点击事件名称(通过smart高阶函数注入具体的事件处理方法)
 
- optionButtonFilter: 操作按钮过滤器<function> (record, optionsButtons) => targetButtonIndex<Array> 接收当前行数据和所 有的talbeShema optionButtons, 返回要显示的目标optionButton数组下标序列。
+ optionButtonFilter: 操作按钮过滤器<function> (record, optionsButtons) => targetButtonIndex<Array> 接收当前行数据和所 有的ptionButtons, 返回要显示的optionButton数组下标序列。
 }
 ```
 
